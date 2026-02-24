@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christopher W. Fike — Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #1F3864;
+      --sidebar-bg:#EDF0F6;
+      --sep:       #C5CDD9;
+      --body-text: #1A1A1A;
+      --mid-gray:  #666666;
+      --lt-gray:   #CCCCCC;
+      --white:     #ffffff;
+      --hdr-sub:   #B8C4D8;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #d8dde6;
+      padding: 32px 16px;
+      color: var(--body-text);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── PAGE SHELL ─────────────────────────────────────── */
+    .page {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 0 auto;
+      background: var(--white);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ─────────────────────────────────────────── */
+    header {
+      background: var(--navy);
+      padding: 26px 34px 22px;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.4px;
+      margin-bottom: 7px;
+    }
+
+    .contact-line {
+      font-size: 9.5px;
+      color: var(--hdr-sub);
+      margin-bottom: 10px;
+      letter-spacing: 0.1px;
+    }
+
+    .contact-line a {
+      color: var(--hdr-sub);
+      text-decoration: none;
+    }
+
+    .contact-line a:hover { text-decoration: underline; }
+
+    .headline {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.4px;
+    }
+
+    /* ── BODY (sidebar + main) ──────────────────────────── */
+    .body {
+      display: flex;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    /* ── SIDEBAR ────────────────────────────────────────── */
+    aside {
+      width: 200px;
+      min-width: 200px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--sep);
+      padding: 18px 16px 24px;
+    }
+
+    .sb-section { margin-top: 18px; }
+    .sb-section:first-child { margin-top: 0; }
+
+    .sb-title {
+      font-size: 8.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--navy);
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .sb-list {
+      list-style: none;
+    }
+
+    .sb-list li {
+      font-size: 8.5px;
+      color: var(--body-text);
+      line-height: 1.45;
+      padding: 2px 0 2px 11px;
+      position: relative;
+    }
+
+    .sb-list li::before {
+      content: '▪';
+      position: absolute;
+      left: 0;
+      color: var(--navy);
+      font-size: 7px;
+      top: 3px;
+    }
+
+    .sb-cert {
+      font-size: 8.5px;
+      line-height: 1.45;
+      padding: 2px 0 2px 11px;
+      position: relative;
+      color: var(--body-text);
+    }
+
+    .sb-cert::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--navy);
+      font-size: 8px;
+    }
+
+    .edu-school {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--body-text);
+      margin-top: 8px;
+      margin-bottom: 3px;
+    }
+
+    .edu-detail {
+      font-size: 8.5px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .edu-year {
+      font-size: 8.5px;
+      color: var(--mid-gray);
+      font-style: italic;
+    }
+
+    /* ── MAIN CONTENT ───────────────────────────────────── */
+    main {
+      flex: 1;
+      padding: 18px 26px 24px 24px;
+    }
+
+    .section { margin-top: 16px; }
+    .section:first-child { margin-top: 0; }
+
+    .section-title {
+      font-size: 8.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--navy);
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    /* Summary bullets */
+    .summary-list {
+      list-style: none;
+    }
+
+    .summary-list li {
+      font-size: 9.5px;
+      line-height: 1.55;
+      padding: 3px 0 3px 14px;
+      position: relative;
+      color: var(--body-text);
+    }
+
+    .summary-list li::before {
+      content: '•';
+      position: absolute;
+      left: 1px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Company block */
+    .company {
+      margin-top: 14px;
+      page-break-inside: avoid;
+    }
+
+    .company:first-of-type { margin-top: 0; }
+
+    .co-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--lt-gray);
+      padding-bottom: 3px;
+      margin-bottom: 3px;
+    }
+
+    .co-left { display: flex; align-items: baseline; gap: 6px; }
+
+    .co-name {
+      font-size: 10px;
+      font-weight: 700;
+      color: #000;
+    }
+
+    .co-loc {
+      font-size: 8.5px;
+      color: var(--mid-gray);
+    }
+
+    .co-dates {
+      font-size: 8.5px;
+      color: var(--mid-gray);
+      font-style: italic;
+      white-space: nowrap;
+    }
+
+    .co-desc {
+      font-size: 8.5px;
+      color: var(--mid-gray);
+      font-style: italic;
+      margin-bottom: 5px;
+    }
+
+    /* Role block */
+    .role {
+      margin-top: 8px;
+      page-break-inside: avoid;
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .role-title {
+      font-size: 9.5px;
+      font-weight: 600;
+      font-style: italic;
+      color: #222;
+    }
+
+    .role-dates {
+      font-size: 8.5px;
+      color: var(--mid-gray);
+      white-space: nowrap;
+    }
+
+    /* Bullet list */
+    .bul-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .bul-list li {
+      font-size: 9px;
+      line-height: 1.5;
+      padding: 2.5px 0 2.5px 13px;
+      position: relative;
+      color: var(--body-text);
+    }
+
+    .bul-list li::before {
+      content: '•';
+      position: absolute;
+      left: 1px;
+      color: #555;
+    }
+
+    /* ── PRINT ──────────────────────────────────────────── */
+    @media print {
+      @page { size: letter; margin: 0; }
+
+      body { background: none; padding: 0; }
+
+      .page {
+        box-shadow: none;
+        width: 8.5in;
+        min-height: 11in;
+      }
+
+      .role { page-break-inside: avoid; }
+      .company { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══ HEADER ═══════════════════════════════════════════ -->
+  <header>
+    <h1>Christopher W. Fike</h1>
+    <p class="contact-line">
+      +1 832.654.3326 &nbsp;•&nbsp;
+      <a href="mailto:cfike@mac.com">cfike@mac.com</a> &nbsp;•&nbsp;
+      Houston, TX 77001 &nbsp;•&nbsp;
+      <a href="https://www.linkedin.com/in/chris-fike" target="_blank">linkedin.com/in/chris-fike</a> &nbsp;•&nbsp;
+      <a href="https://fike.info" target="_blank">fike.info</a>
+    </p>
+    <p class="headline">Business Analyst &nbsp;•&nbsp; Product Analyst &nbsp;•&nbsp; Systems Analyst &nbsp;•&nbsp; Software Implementation</p>
+  </header>
+
+  <!-- ═══ BODY ══════════════════════════════════════════════ -->
+  <div class="body">
+
+    <!-- ── SIDEBAR ─────────────────────────────────────── -->
+    <aside>
+
+      <div class="sb-section">
+        <div class="sb-title">Areas of Expertise</div>
+        <ul class="sb-list">
+          <li>Business Analysis</li>
+          <li>Product Management</li>
+          <li>Project Management</li>
+          <li>Power BI</li>
+          <li>SQL / Azure Data Studio</li>
+          <li>Data Analysis &amp; Reporting</li>
+          <li>AI-Assisted Development</li>
+          <li>Requirements Gathering</li>
+          <li>Software QA / Testing</li>
+          <li>Software Implementation</li>
+          <li>CRM Systems</li>
+          <li>SharePoint</li>
+          <li>Windows / Mac OS</li>
+          <li>Active Directory / DNS</li>
+          <li>Stakeholder Management</li>
+          <li>Process Improvement</li>
+          <li>Client Training</li>
+          <li>AP/AR / General Ledger</li>
+        </ul>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-title">Certifications</div>
+        <div class="sb-cert">Microsoft Certified System Administrator (MCSA)</div>
+        <div class="sb-cert">Apple Certified Help Desk Specialist</div>
+        <div class="sb-cert">A+ and Network+ Certified</div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-title">Education</div>
+        <div class="edu-school">Southwestern University</div>
+        <div class="edu-detail">Georgetown, TX</div>
+        <div class="edu-detail">Bachelor of Arts</div>
+        <div class="edu-detail"><strong>Economics</strong></div>
+        <div class="edu-detail">Minor: Business</div>
+        <div class="edu-year">Class of 1995</div>
+      </div>
+
+    </aside>
+
+    <!-- ── MAIN ────────────────────────────────────────── -->
+    <main>
+
+      <!-- SUMMARY -->
+      <div class="section">
+        <div class="section-title">Professional Summary</div>
+        <ul class="summary-list">
+          <li>Product Analyst and Business Analyst with 25+ years of experience designing software products, translating business requirements into technical solutions, and leading cross-functional teams across automotive dealership systems and property tax consulting.</li>
+          <li>Technically fluent beyond the typical analyst role — independently builds AI-assisted applications, writes SQL against enterprise databases, and consistently identifies automation opportunities that compress multi-day manual processes into hours.</li>
+          <li>Track record of quantifiable impact across every role: $7M in assessed value reductions for clients, 40+ CRM go-lives, a product designed from scratch adopted by ~150 Ford dealerships, and parts obsolescence reduced by one-third.</li>
+        </ul>
+      </div>
+
+      <!-- WORK EXPERIENCE -->
+      <div class="section">
+        <div class="section-title">Work Experience</div>
+
+        <!-- Wilson & Franco -->
+        <div class="company">
+          <div class="co-header">
+            <div class="co-left">
+              <span class="co-name">Wilson &amp; Franco</span>
+              <span class="co-loc">Houston, TX</span>
+            </div>
+            <span class="co-dates">Apr 2022 – Present</span>
+          </div>
+          <div class="co-desc">Property tax consulting firm representing major U.S. businesses across all 50 states.</div>
+
+          <div class="role">
+            <div class="role-header">
+              <span class="role-title">Systems Analyst</span>
+              <span class="role-dates">Mar 2023 – Present</span>
+            </div>
+            <ul class="bul-list">
+              <li>Architected an AI-assisted financial data transformation workflow to standardize client P&amp;L imports into proprietary system format, replacing 3–5 days of manual data entry with a 1–2 hour automated process.</li>
+              <li>Developed structured mapping logic and regression validation using prior-year datasets to ensure data integrity; operationalized the solution through reusable templates and team-wide enablement.</li>
+              <li>Leveraged AI tooling to independently build a customer tax statement download application, absorbing ownership from a senior developer and freeing engineering capacity for core development work.</li>
+              <li>Serve as primary Power BI report builder; modernized client reporting by replacing legacy Access/SQL scripts with Power BI dashboards, reducing per-report production time from ~45 minutes to ~5 minutes — a 9x improvement.</li>
+              <li>Design and execute test plans; analyze defect results and partner with developers to validate fixes; prepare project status reports for leadership and stakeholders.</li>
+            </ul>
+          </div>
+
+          <div class="role">
+            <div class="role-header">
+              <span class="role-title">Property Tax Consultant</span>
+              <span class="role-dates">Apr 2022 – Jun 2023</span>
+            </div>
+            <ul class="bul-list">
+              <li>Managed ~80 arbitrations, achieving $7M in assessed value reductions ($58M → $51M) for clients; developed deep domain knowledge that now directly informs systems and tooling work in current role.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Reynolds & Reynolds (2012–2022) -->
+        <div class="company">
+          <div class="co-header">
+            <div class="co-left">
+              <span class="co-name">The Reynolds and Reynolds Company</span>
+              <span class="co-loc">Houston, TX</span>
+            </div>
+            <span class="co-dates">Jan 2012 – May 2022</span>
+          </div>
+
+          <div class="role">
+            <div class="role-header">
+              <span class="role-title">Software Implementation Specialist</span>
+              <span class="role-dates">Jan 2007 – Jan 2012, Aug 2013 – May 2022</span>
+            </div>
+            <ul class="bul-list">
+              <li>Implemented the full Reynolds &amp; Reynolds dealership software suite across client sites — Parts, Service, F&amp;I, Manufacturer/OEM integration, and CRM — configuring each module to client specifications and managing the complete go-live process.</li>
+              <li>Became the company's go-to CRM subject matter expert, personally leading 1–2 dealership installations per month over nearly two years — approximately 40+ go-lives across the U.S.</li>
+              <li>Authored the CRM installation and training process adopted as the department-wide standard across U.S. and UK operations; collaborated with product managers, developers, and sales teams throughout the product lifecycle.</li>
+            </ul>
+          </div>
+
+          <div class="role">
+            <div class="role-header">
+              <span class="role-title">Product Analyst</span>
+              <span class="role-dates">Jan 2012 – Aug 2013</span>
+            </div>
+            <ul class="bul-list">
+              <li>Managed a portfolio of 10 dealership software products, including one designed from the ground up for the Ford dealer network — adopted by ~150 dealerships nationwide.</li>
+              <li>Elicited requirements from customers and stakeholders; analyzed usage patterns, market trends, and regulatory requirements to inform direction across both new and inherited product lines.</li>
+              <li>Presented roadmap recommendations to senior executives, securing approval for new initiatives; led end-to-end launches and coordinated across design, QA, documentation, and field sales teams.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Reynolds & Reynolds (1996–2005) -->
+        <div class="company">
+          <div class="co-header">
+            <div class="co-left">
+              <span class="co-name">The Reynolds and Reynolds Company</span>
+              <span class="co-loc">Houston, TX / Florida</span>
+            </div>
+            <span class="co-dates">Jan 1996 – Jan 2005</span>
+          </div>
+
+          <div class="role">
+            <div class="role-header">
+              <span class="role-title">Regional System Consultant</span>
+              <span class="role-dates">Jan 2000 – Jan 2005</span>
+            </div>
+            <ul class="bul-list">
+              <li>Led implementation and consulting for a full Dealership Management Software suite across 50+ dealerships nationwide; established reference sites, standard procedures, and employee training programs.</li>
+              <li>Designed a timestamp-based reporting workflow tracking auto loan application-to-funding time, enabling dealerships to implement data-driven F&amp;I pay plans tied to funding performance.</li>
+              <li>Applied reporting tools to analyze parts inventory data, reducing parts obsolescence by one-third across client dealerships.</li>
+              <li>Developed a consulting package to help dealerships execute marketing plans, elevating efficiency and gross profits; sold software, consulting, and training services.</li>
+            </ul>
+          </div>
+
+          <div class="role">
+            <div class="role-header">
+              <span class="role-title">Senior Software Support Specialist</span>
+              <span class="role-dates">Jan 1996 – Jan 2000</span>
+            </div>
+            <ul class="bul-list">
+              <li>Provided first-level and escalated technical support for up to 50 multi-branch automobile dealerships; recognized for resolving complex issues and delivering exceptional service.</li>
+              <li>Served as primary participant in certifying software for Year 2000 (Y2K) compliance; led QA testing of new software releases for South American clients.</li>
+              <li>Built a custom 13-page financial statement for Brazil clients using the company's in-house Financial Statement tool, tailored to meet local reporting requirements.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div><!-- /work experience -->
+    </main>
+  </div><!-- /body -->
+</div><!-- /page -->
+</body>
+</html>
